@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{{ exp.project_name }} — Codebase Explainer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="/" style="color:inherit;text-decoration:none">
+      <span class="brand-icon">◆</span> Codebase Explainer
+    </a>
+  </div>
+  <div class="nav-tag">Powered by Groq · Llama 3.3 70B</div>
+</nav>
+
+<main class="exp-container">
+
+  <!-- Header -->
+  <div class="exp-header">
+    <div class="exp-title-row">
+      <h1 class="exp-title">{{ exp.project_name }}</h1>
+      <span class="src-badge">{{ exp.source_type }}</span>
+    </div>
+    <div class="exp-meta">
+      {% for lang in exp.languages %}
+      <span class="lang-tag">{{ lang }}</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- KPI Row -->
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-val">{{ exp.total_files }}</div>
+      <div class="kpi-lbl">Files</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">{{ '{:,}'.format(exp.total_lines) }}</div>
+      <div class="kpi-lbl">Lines of Code</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">{{ exp.total_functions }}</div>
+      <div class="kpi-lbl">Functions</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">{{ exp.total_classes }}</div>
+      <div class="kpi-lbl">Classes</div>
+    </div>
+  </div>
+
+  <!-- Tab Navigation -->
+  <div class="exp-tabs">
+    <button class="exp-tab active" data-section="overview">Overview</button>
+    <button class="exp-tab" data-section="architecture">Architecture</button>
+    <button class="exp-tab" data-section="key-files">Key Files</button>
+    <button class="exp-tab" data-section="walkthrough">Walkthrough</button>
+    <button class="exp-tab" data-section="patterns">Patterns</button>
+    <button class="exp-tab" data-section="onboarding">Onboarding</button>
+  </div>
+
+  <!-- Sections -->
+  <div id="overview" class="exp-section active-section card">
+    <h2 class="sec-title">🔭 Project Overview</h2>
+    <p class="sec-text">{{ exp.overview }}</p>
+  </div>
+
+  <div id="architecture" class="exp-section hidden card">
+    <h2 class="sec-title">🏗️ Architecture</h2>
+    <p class="sec-text">{{ exp.architecture }}</p>
+  </div>
+
+  <div id="key-files" class="exp-section hidden card">
+    <h2 class="sec-title">📁 Key Files</h2>
+    <div class="key-files-list">
+      {% for kf in exp.key_files %}
+      <div class="kf-row">
+        <div class="kf-left">
+          <span class="kf-file">{{ kf.file }}</span>
+          <span class="kf-role">{{ kf.role }}</span>
+        </div>
+        <div class="kf-desc">{{ kf.desc }}</div>
+      </div>
+      {% else %}
+      <p class="empty-msg">No key files identified.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div id="walkthrough" class="exp-section hidden card">
+    <h2 class="sec-title">🚶 File Walkthrough</h2>
+    <p class="sec-text">{{ exp.walkthrough }}</p>
+  </div>
+
+  <div id="patterns" class="exp-section hidden card">
+    <h2 class="sec-title">🧩 Design Patterns</h2>
+    <p class="sec-text">{{ exp.patterns }}</p>
+  </div>
+
+  <div id="onboarding" class="exp-section hidden card">
+    <h2 class="sec-title">🚀 Onboarding Guide</h2>
+    <p class="sec-text">{{ exp.onboarding }}</p>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <span>◆ Codebase Explainer</span>
+  <span>github.com/Subakkumar</span>
+</footer>
+
+<script>
+document.querySelectorAll('.exp-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.exp-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.exp-section').forEach(s => {
+      s.classList.remove('active-section');
+      s.classList.add('hidden');
+    });
+    tab.classList.add('active');
+    const sec = document.getElementById(tab.dataset.section);
+    sec.classList.remove('hidden');
+    sec.classList.add('active-section');
+  });
+});
+</script>
+</body>
+</html>
